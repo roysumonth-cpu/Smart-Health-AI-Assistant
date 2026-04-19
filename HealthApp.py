@@ -1,9 +1,10 @@
+
 import streamlit as st
 
 # 1. Page Configuration
 st.set_page_config(page_title="Smart AI Health-Bot", page_icon="🤖", layout="wide")
 
-# 2. Custom CSS (Ekhon ekdom nishchito vabe thik kora hoyeche)
+# 2. Custom CSS (Design thik korar jonno)
 st.markdown("""
     <style>
     .main { background-color: #f8f9fa; }
@@ -22,6 +23,10 @@ st.markdown("""
         box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
         border-top: 8px solid #2e7d32;
         margin-top: 20px;
+    }
+    .med-tag {
+        color: #d32f2f;
+        font-weight: bold;
     }
     h1 { color: #1b5e20; }
     </style>
@@ -77,22 +82,31 @@ with tab1:
             st.subheader(f"📋 Health Report for {p_name}")
             st.write(f"*Age:* {p_age} | *Gender:* {p_gender}")
             
-            # Logic based on symptoms
-            result = "General Fatigue ba Common Cold."
-            advice = "Rest nin ebong prachur Vitamin-C jukto khabar khan."
+            # Diagnostic Logic with Medicine
+            result = "Common Cold ba Fatigue."
+            advice = "Beshi kore jol khan ebong rest nin."
+            meds = "Vitamin-C (Ceevit) dine 1-ti kore khan."
             
             if "Shas-kosto (Breathing Problem)" in symptoms:
-                result = "Possible Respiratory Issue (Fu-sh-fu-sh-er somossya)."
-                advice = "Emergency: Doctor-er sathe jogajog korun ebong oxygen check korun."
-            elif "Jhor (Fever)" in symptoms and "Gaye betha (Body Ache)" in symptoms:
-                result = "Viral Fever ba Seasonal Flu (Dengue hote pare)."
-                advice = "Beshi kore jol ebong paracetamol khan. Rokto porikkha korate paren."
+                result = "Respiratory Issue (Fu-sh-fu-sh-er somossya)."
+                advice = "Emergency: Doyakore doctor-er sathe jogajog korun."
+                meds = "Doctor-er poramorsho chara kono medicine khaben na."
+            elif "Jhor (Fever)" in symptoms or "Gaye betha (Body Ache)" in symptoms:
+                result = "Viral Fever ba Seasonal Flu."
+                advice = "Sathe jol-potti nin ebong prachur jol pan korun."
+                meds = "Napa ba Ace (Paracetamol) 500mg dine 3 bar bhora pete khan."
             elif "Pet betha (Stomach Pain)" in symptoms:
-                result = "Gastritis ba Food Poisoning."
-                advice = "ORS khan, boro-bari ba bhaja-pora khabar bondho korun."
+                result = "Gastritis ba Acidity."
+                advice = "Bhaja-pora khabar bondho korun ebong ORS khan."
+                meds = "Seclo ba Maxpro 20mg (Khabarer 30 min age)."
+            elif "Kashi (Cough)" in symptoms:
+                result = "Throat Infection ba Kashi."
+                advice = "Gorom joler bhaf (steam) nin."
+                meds = "Tusca ba Adryl Syrup dine 2-3 bar khan."
 
             st.markdown(f"*Primary Analysis:* {result}")
-            st.markdown(f"*Recommended Action:* {advice}")
+            st.markdown(f"*Medicine:* <span class='med-tag'>{meds}</span>", unsafe_allow_html=True)
+            st.markdown(f"*Advice:* {advice}")
             st.markdown("</div>", unsafe_allow_html=True)
             st.warning("সতর্কবার্তা: এটি একটি সায়েন্স প্রজেক্ট মাত্র। ডাক্তারী পরামর্শের বিকল্প নয়।")
         else:
@@ -100,10 +114,10 @@ with tab1:
 
 with tab2:
     st.write("### Lifestyle Tips for SSC Students")
-    st.success("1. Din-e ontoto 3-4 litre jol khan.")
-    st.success("2. Protidin 7-8 ghonta ghuman.")
-    st.success("3. Porashonar majhe majhe 'Break' nin.")
-    st.success("4. Computer ba Phone beboharer somoy screen theke dure thakun.")
+    st.success("1. Protidin 7-8 ghonta ghuman.")
+    st.success("2. Porashonar majhe majhe 10 min break nin.")
+    st.success("3. Vitamin jukto khabar khan.")
+    st.success("4. Screen time komanor chesta korun.")
 
 with tab3:
     st.write("### Emergency Contacts (Bangladesh)")
