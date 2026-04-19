@@ -1,9 +1,9 @@
 import streamlit as st
 
-# Page Configuration - Ekhane tomar deya naam-ta use kora hoyeche
+# 1. Page Configuration
 st.set_page_config(page_title="Smart AI Health-Bot", page_icon="🤖", layout="wide")
 
-# Custom CSS for Premium Medical Look
+# 2. Custom CSS (Ekhon ekdom nishchito vabe thik kora hoyeche)
 st.markdown("""
     <style>
     .main { background-color: #f8f9fa; }
@@ -21,23 +21,24 @@ st.markdown("""
         background-color: white; 
         box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
         border-top: 8px solid #2e7d32;
+        margin-top: 20px;
     }
     h1 { color: #1b5e20; }
     </style>
-    """, unsafe_import_headers=True)
+    """, unsafe_allow_html=True)
 
-# Header Section
+# 3. Header Section
 st.title("🤖 Smart AI Health-Bot")
 st.write("### Advanced Digital Health Diagnostic Assistant")
 st.write("---")
 
-# Sidebar for Health Tools
+# 4. Sidebar for Health Tools
 with st.sidebar:
     st.image("https://cdn-icons-png.flaticon.com/512/387/387561.png", width=100)
     st.header("🛠️ Diagnostic Tools")
     st.subheader("BMI Calculator")
-    weight = st.number_input("Weight (kg):", min_value=1.0, value=65.0)
-    height_cm = st.number_input("Height (cm):", min_value=1.0, value=170.0)
+    weight = st.number_input("Weight (kg):", min_value=1.0, value=65.0, key="w_input")
+    height_cm = st.number_input("Height (cm):", min_value=1.0, value=170.0, key="h_input")
     
     if st.button("Check BMI"):
         height_m = height_cm / 100
@@ -51,34 +52,34 @@ with st.sidebar:
     st.write("*Developer:* Sumonth Roy")
     st.write("*Session:* SSC 2027")
 
-# Main Content with Tabs
+# 5. Main Content with Tabs
 tab1, tab2, tab3 = st.tabs(["🩺 AI Diagnostic", "🥦 Healthy Habits", "📞 Emergency"])
 
 with tab1:
     st.write("### Patient Information & Symptoms")
     c1, c2 = st.columns(2)
     with c1:
-        p_name = st.text_input("Full Name of Patient:")
-        p_age = st.number_input("Age:", min_value=1, max_value=110, value=20)
+        p_name = st.text_input("Full Name of Patient:", key="p_name")
+        p_age = st.number_input("Age:", min_value=1, max_value=110, value=20, key="p_age")
     with c2:
-        p_gender = st.selectbox("Gender:", ["Male", "Female", "Other"])
+        p_gender = st.selectbox("Gender:", ["Male", "Female", "Other"], key="p_gen")
         
     st.write("---")
     st.write("#### Select all that apply:")
     symptoms = st.multiselect("Ki ki somossya hochche?", 
                              ["Jhor (Fever)", "Kashi (Cough)", "Matha betha (Headache)", 
                               "Pet betha (Stomach Pain)", "Durbolota (Weakness)", 
-                              "Shas-kosto (Breathing Problem)", "Gaye betha (Body Ache)"])
+                              "Shas-kosto (Breathing Problem)", "Gaye betha (Body Ache)"], key="symp")
 
     if st.button("Generate Smart AI Report"):
         if p_name and symptoms:
-            st.markdown(f"<div class='report-box'>", unsafe_allow_html=True)
+            st.markdown("<div class='report-box'>", unsafe_allow_html=True)
             st.subheader(f"📋 Health Report for {p_name}")
             st.write(f"*Age:* {p_age} | *Gender:* {p_gender}")
             
             # Logic based on symptoms
-            result = ""
-            advice = ""
+            result = "General Fatigue ba Common Cold."
+            advice = "Rest nin ebong prachur Vitamin-C jukto khabar khan."
             
             if "Shas-kosto (Breathing Problem)" in symptoms:
                 result = "Possible Respiratory Issue (Fu-sh-fu-sh-er somossya)."
@@ -89,9 +90,6 @@ with tab1:
             elif "Pet betha (Stomach Pain)" in symptoms:
                 result = "Gastritis ba Food Poisoning."
                 advice = "ORS khan, boro-bari ba bhaja-pora khabar bondho korun."
-            else:
-                result = "General Fatigue ba Common Cold."
-                advice = "Rest nin ebong prachur Vitamin-C jukto khabar khan."
 
             st.markdown(f"*Primary Analysis:* {result}")
             st.markdown(f"*Recommended Action:* {advice}")
@@ -109,5 +107,5 @@ with tab2:
 
 with tab3:
     st.write("### Emergency Contacts (Bangladesh)")
-    st.error("National Emergency: 999")
-    st.error("Ambulance Service: 10655")
+    st.error("🚨 National Emergency: 999")
+    st.error("🚑 Ambulance Service: 10655")
